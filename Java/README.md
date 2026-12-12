@@ -1,5 +1,3 @@
-# Java MNG support
-
 This directory contains a Java 8+ MNG parser, PNG frame extractor, and elapsed-time frame selector.
 
 ## Usage

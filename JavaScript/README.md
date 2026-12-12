@@ -1,5 +1,3 @@
-# Browser MNG playback
-
 `mng.js` is a dependency-free browser parser and canvas player for MNG animation files.
 
 MNG (Multiple-image Network Graphics) is an animation format from the early 2000s that never gained widespread browser support and was largely abandoned. This library parses and plays MNG files directly in the browser with no dependencies, using Canvas for rendering.

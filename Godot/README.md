@@ -1,5 +1,3 @@
-# Godot MNG support
-
 This directory contains versioned GDScript ports for Godot 3.x and Godot 4.x.
 
 - [Godot 3.x](3.x/README.md) uses `Reference`, `PoolByteArray`, and the Godot 3 texture API.

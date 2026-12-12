@@ -1,5 +1,3 @@
-# Kotlin MNG support
-
 This directory contains a Kotlin/JVM MNG parser, PNG frame extractor, and elapsed-time frame selector.
 
 ## Usage

@@ -1,5 +1,3 @@
-# Godot 4.x MNG support
-
 `mng.gd` targets Godot 4.x (tested on 4.0, 4.3, and 4.5) and provides an MNG parser with PNG frame decoding and looping frame timing.
 
 ## Usage

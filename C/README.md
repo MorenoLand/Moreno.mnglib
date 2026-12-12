@@ -1,5 +1,3 @@
-# C MNG support
-
 This directory contains a dependency-free C11 MNG parser, PNG frame extractor, and elapsed-time frame selector. `mng.h` has `extern "C"` guards, so it can be included from C++.
 
 ## Usage

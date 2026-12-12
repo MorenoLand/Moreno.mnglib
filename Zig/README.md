@@ -1,5 +1,3 @@
-# Zig MNG support
-
 This directory contains an allocator-aware Zig MNG parser, PNG frame extractor, and elapsed-time frame selector.
 
 ## Usage

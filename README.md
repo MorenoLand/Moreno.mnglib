@@ -1,6 +1,4 @@
-# Cross-language MNG implementations
-
-Small, language-specific implementations that keep Multiple-image Network Graphics (MNG) usable across languages, game engines, and browsers.
+This repository contains small, language-specific implementations that keep Multiple-image Network Graphics (MNG) usable across languages, game engines, and browsers.
 
 Each implementation except Assembly parses the MNG signature and chunk stream, reads MHDR metadata, extracts embedded PNG frames, and applies FRAM timing, using 100 ticks per second when MHDR gives none and a 100 ms delay for frames without a FRAM delay.
 

@@ -1,5 +1,3 @@
-# Go MNG support
-
 This directory contains `tmng`, a standalone Go package with an MNG parser, PNG frame extractor, and elapsed-time frame selector. It uses only the Go standard library.
 
 ## Usage

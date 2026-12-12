@@ -74,12 +74,8 @@ void mng_animation_free(mng_animation *animation) {
     memset(animation, 0, sizeof(*animation));
 }
 
-int mng_parse(const uint8_t *data, size_t length, mng_animation *animation) {
-    if (!animation) return 0;
-    memset(animation, 0, sizeof(*animation));
-    if (!mng_is_mng(data, length)) return 0;
+static int parse_chunks(const uint8_t *data, size_t length, mng_animation *animation, uint8_t **frame) {
     animation->ticks_per_second = 100;
-    uint8_t *frame = NULL;
     size_t frame_size = 0;
     size_t frame_capacity = 0;
     size_t frames_capacity = 0;
@@ -90,13 +86,13 @@ int mng_parse(const uint8_t *data, size_t length, mng_animation *animation) {
     uint32_t next_ticks = 0;
     size_t offset = sizeof(mng_signature);
     while (offset < length) {
-        if (length - offset < 12) goto fail;
+        if (length - offset < 12) return 0;
         uint32_t data_length = read_u32(data + offset);
-        if (data_length > length - offset - 12) goto fail;
+        if (data_length > length - offset - 12) return 0;
         size_t chunk_length = (size_t)data_length + 12;
         const uint8_t *chunk_data = data + offset + 8;
         if (memcmp(data + offset + 4, "MHDR", 4) == 0) {
-            if (data_length < 28) goto fail;
+            if (data_length < 28) return 0;
             animation->width = read_u32(chunk_data);
             animation->height = read_u32(chunk_data + 4);
             uint32_t ticks = read_u32(chunk_data + 8);
@@ -118,11 +114,11 @@ int mng_parse(const uint8_t *data, size_t length, mng_animation *animation) {
             }
         }
         if (!in_png && memcmp(data + offset + 4, "IHDR", 4) == 0) {
-            if (!append_bytes(&frame, &frame_size, &frame_capacity, png_signature, sizeof(png_signature))) goto fail;
+            if (!append_bytes(frame, &frame_size, &frame_capacity, png_signature, sizeof(png_signature))) return 0;
             in_png = 1;
         }
         if (in_png) {
-            if (!append_bytes(&frame, &frame_size, &frame_capacity, data + offset, chunk_length)) goto fail;
+            if (!append_bytes(frame, &frame_size, &frame_capacity, data + offset, chunk_length)) return 0;
             if (memcmp(data + offset + 4, "IEND", 4) == 0) {
                 uint32_t delay = 100;
                 if (has_next_ticks || has_default_ticks) {
@@ -130,8 +126,8 @@ int mng_parse(const uint8_t *data, size_t length, mng_animation *animation) {
                     uint64_t milliseconds = (ticks * 1000 + animation->ticks_per_second / 2) / animation->ticks_per_second;
                     delay = milliseconds > UINT32_MAX ? UINT32_MAX : (uint32_t)milliseconds;
                 }
-                if (!append_frame(animation, &frames_capacity, frame, frame_size, delay)) goto fail;
-                frame = NULL;
+                if (!append_frame(animation, &frames_capacity, *frame, frame_size, delay)) return 0;
+                *frame = NULL;
                 frame_size = 0;
                 frame_capacity = 0;
                 has_next_ticks = 0;
@@ -140,13 +136,18 @@ int mng_parse(const uint8_t *data, size_t length, mng_animation *animation) {
         }
         offset += chunk_length;
     }
-    if (in_png || animation->frame_count == 0) goto fail;
+    return !in_png && animation->frame_count != 0;
+}
+
+int mng_parse(const uint8_t *data, size_t length, mng_animation *animation) {
+    if (!animation) return 0;
+    memset(animation, 0, sizeof(*animation));
+    if (!mng_is_mng(data, length)) return 0;
+    uint8_t *frame = NULL;
+    int parsed = parse_chunks(data, length, animation, &frame);
     free(frame);
-    return 1;
-fail:
-    free(frame);
-    mng_animation_free(animation);
-    return 0;
+    if (!parsed) mng_animation_free(animation);
+    return parsed;
 }
 
 int mng_first_png_frame(const uint8_t *data, size_t length, uint8_t **png, size_t *png_size) {

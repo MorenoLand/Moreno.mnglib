@@ -12,7 +12,7 @@ Contributions are welcome if they help keep MNG usable, portable, documented, or
 
 ## Changes
 
-Keep changes focused and avoid changing unrelated implementations. Run the checks available for the language you changed and report the exact command and result. JavaScript, C++, and Go behavior should remain compatible with the existing implementations.
+Keep changes focused and avoid changing unrelated implementations. Run the checks available for the language you changed and report the exact command and result. Every implementation must produce the results listed in [tests/README.md](tests/README.md) for the shared fixtures.
 
 Pull requests should explain the MNG behavior affected, identify the language folders changed, and include fixture or test coverage when practical.
 
