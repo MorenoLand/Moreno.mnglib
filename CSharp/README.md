@@ -1,5 +1,3 @@
-# C# MNG support
-
 This directory contains a .NET Standard 2.0 MNG parser, PNG frame extractor, and elapsed-time frame selector.
 
 ## Usage

@@ -1,5 +1,3 @@
-# Rust MNG support
-
 This directory contains a dependency-free Rust MNG parser, PNG frame extractor, and elapsed-time frame selector.
 
 ## Usage

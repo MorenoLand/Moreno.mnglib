@@ -1,5 +1,3 @@
-# x86-64 assembly MNG scanning
-
 This directory contains x86-64 assembly that checks the MNG signature and counts the embedded PNG frames. It is a scanner, not a parser: it does not read `MHDR` fields (it only requires `MHDR` to hold at least 28 data bytes), `FRAM`, or delays, does not return frame offsets or sizes, and does not display images. Use the [C port](../../C/README.md) to extract frames and delays.
 
 The functions use the Windows x64 calling convention:

@@ -1,5 +1,3 @@
-# C++ MNG support
-
 This directory contains a C++17 MNG parser and first-frame PNG extractor.
 
 ## Usage

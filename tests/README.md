@@ -1,5 +1,3 @@
-# Shared MNG fixtures
-
 The `.mng.hex` files are source-controlled byte fixtures: one chunk per line, newline separated. Strip whitespace, then decode with a language-native hexadecimal decoder before passing the bytes to an implementation.
 
 All MNG and embedded PNG chunk CRC fields are valid and every well-formed fixture ends with MEND, so the files also open in image libraries. The parsers do not verify CRCs.

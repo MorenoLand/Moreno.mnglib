@@ -1,5 +1,3 @@
-# Swift MNG support
-
 This directory contains a Swift Package Manager MNG parser, PNG frame extractor, and elapsed-time frame selector.
 
 ## Usage

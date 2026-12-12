@@ -1,5 +1,3 @@
-# Python MNG support
-
 This directory contains a standard-library MNG parser, PNG frame extractor, elapsed-time frame selector, and fixture tests. It requires Python 3.7 or later.
 
 ## Usage
